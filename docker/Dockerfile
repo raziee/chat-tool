@@ -1,20 +1,23 @@
 # Single image: React ClientApp + ASP.NET Core API
 
 # --- Stage 1: build SPA into ChatTool.Api/wwwroot ---
-FROM node:20-alpine AS spa
+FROM node:22-alpine AS spa
 WORKDIR /src/ChatTool.Api/ClientApp
 COPY ChatTool.Api/ClientApp/package*.json ./
 RUN npm ci
 COPY ChatTool.Api/ClientApp/ ./
 RUN npm run build
 
-# --- Stage 2: publish .NET (SPA already in wwwroot) ---
+# --- Stage 2: publish .NET (SPA already in wwwroot; ClientApp not needed) ---
 FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
 WORKDIR /src
 COPY ChatTool.sln ./
 COPY ChatTool.Core/ ChatTool.Core/
 COPY ChatTool.Infrastructure/ ChatTool.Infrastructure/
-COPY ChatTool.Api/ ChatTool.Api/
+COPY ChatTool.Api/ChatTool.Api.csproj ChatTool.Api/
+COPY ChatTool.Api/Program.cs ChatTool.Api/
+COPY ChatTool.Api/appsettings*.json ChatTool.Api/
+COPY ChatTool.Api/Properties/ ChatTool.Api/Properties/
 COPY --from=spa /src/ChatTool.Api/wwwroot ChatTool.Api/wwwroot/
 RUN dotnet restore ChatTool.sln \
  && dotnet publish ChatTool.Api/ChatTool.Api.csproj -c Release -o /app /p:SkipSpaBuild=true

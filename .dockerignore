@@ -1,0 +1,23 @@
+# Build artifacts
+**/bin/
+**/obj/
+**/node_modules/
+ChatTool.Api/wwwroot/
+ChatTool.Api/ClientApp/dist/
+
+# Local data / secrets
+*.db
+*.db-shm
+*.db-wal
+ChatTool.Api/uploads/
+.env
+.env.local
+
+# Git / IDE
+.git/
+.github/
+.vs/
+.vscode/
+.idea/
+*.md
+.dockerignore
