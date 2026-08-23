@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: ChatTool.Api/ClientApp/package-lock.json
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+
+      - name: Install SPA dependencies
+        run: npm ci
+        working-directory: ChatTool.Api/ClientApp
+
+      - name: Build SPA
+        run: npm run build
+        working-directory: ChatTool.Api/ClientApp
+
+      - name: Restore & build .NET
+        run: |
+          dotnet restore ChatTool.sln
+          dotnet build ChatTool.sln -c Release --no-restore /p:SkipSpaBuild=true

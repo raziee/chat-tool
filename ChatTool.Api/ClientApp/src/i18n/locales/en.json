@@ -1,0 +1,42 @@
+{
+  "common": {
+    "appName": "Chat Tool",
+    "loading": "Loading...",
+    "delete": "Delete",
+    "send": "Send",
+    "newChat": "New chat",
+    "logout": "Logout",
+    "error": "Error"
+  },
+  "auth": {
+    "login": "Login",
+    "register": "Register",
+    "email": "Email",
+    "password": "Password",
+    "confirmPassword": "Confirm password",
+    "loginTitle": "Sign in",
+    "registerTitle": "Create account",
+    "noAccount": "Don't have an account?",
+    "hasAccount": "Already registered?",
+    "loginLink": "Sign in",
+    "registerLink": "Register",
+    "passwordMismatch": "Passwords do not match"
+  },
+  "chat": {
+    "placeholder": "Type your message...",
+    "emptyState": "Start a new conversation",
+    "emptySessions": "No conversations yet",
+    "systemPrompt": "System prompt",
+    "systemPromptPlaceholder": "Enter system prompt...",
+    "attachFile": "Attach file",
+    "selectModel": "Select model",
+    "loadingModels": "Loading models...",
+    "noModels": "No models found — start LM Studio",
+    "thinking": "Thinking...",
+    "deleteSession": "Delete conversation",
+    "newSessionTitle": "New chat"
+  },
+  "errors": {
+    "network": "Network error"
+  }
+}

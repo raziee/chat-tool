@@ -1,0 +1,31 @@
+services:
+  app:
+    image: mcr.microsoft.com/dotnet/sdk:9.0
+    working_dir: /src
+    ports:
+      - "5000:5000"
+    environment:
+      - ConnectionStrings__Default=Data Source=/data/chattool.db
+      - Jwt__Secret=${JWT_SECRET:-default-dev-secret-key-min-32-chars!!}
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:5000
+    volumes:
+      - .:/src
+      - sqlite-data:/data
+    command: dotnet watch run --project ChatTool.Api/ChatTool.Api.csproj --urls http://+:5000
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  spa:
+    image: node:20-alpine
+    working_dir: /app
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./ChatTool.Api/ClientApp:/app
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
+    depends_on:
+      - app
+
+volumes:
+  sqlite-data:

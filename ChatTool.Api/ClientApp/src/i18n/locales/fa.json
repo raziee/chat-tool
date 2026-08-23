@@ -1,0 +1,42 @@
+{
+  "common": {
+    "appName": "ابزار گفتگو",
+    "loading": "در حال بارگذاری...",
+    "delete": "حذف",
+    "send": "ارسال",
+    "newChat": "گفتگوی جدید",
+    "logout": "خروج",
+    "error": "خطا"
+  },
+  "auth": {
+    "login": "ورود",
+    "register": "ثبت‌نام",
+    "email": "ایمیل",
+    "password": "رمز عبور",
+    "confirmPassword": "تکرار رمز عبور",
+    "loginTitle": "ورود به حساب کاربری",
+    "registerTitle": "ایجاد حساب کاربری",
+    "noAccount": "حساب کاربری ندارید؟",
+    "hasAccount": "قبلاً ثبت‌نام کرده‌ید؟",
+    "loginLink": "ورود کنید",
+    "registerLink": "ثبت‌نام کنید",
+    "passwordMismatch": "رمزهای عبور یکسان نیستند"
+  },
+  "chat": {
+    "placeholder": "پیام خود را بنویسید...",
+    "emptyState": "گفتگوی جدیدی شروع کنید",
+    "emptySessions": "هنوز گفتگویی ندارید",
+    "systemPrompt": "دستور سیستم",
+    "systemPromptPlaceholder": "دستور سیستم را وارد کنید...",
+    "attachFile": "پیوست فایل",
+    "selectModel": "انتخاب مدل",
+    "loadingModels": "در حال بارگذاری مدل‌ها...",
+    "noModels": "مدلی یافت نشد — LM Studio را اجرا کنید",
+    "thinking": "در حال فکر کردن...",
+    "deleteSession": "حذف گفتگو",
+    "newSessionTitle": "گفتگوی جدید"
+  },
+  "errors": {
+    "network": "خطا در ارتباط با سرور"
+  }
+}
